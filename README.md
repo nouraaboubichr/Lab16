@@ -89,19 +89,8 @@ kubectl rollout history deployment/spring-boot-deployment
 ```
 La version v3-broken n'existe pas : ImagePullBackOff/ErrImagePull ou équivalent et timeout attendus. Le rollback restaure v2. Si le cluster utilise un registre, employer sa référence correspondante.
 L'image du fichier deployment.yaml reste v1 ; ne pas réappliquer le manifeste sans tenir compte de la version souhaitée.
+<img width="205" height="61" alt="image" src="https://github.com/user-attachments/assets/3229c719-5d37-4772-9232-6b9d8adc7725" />
+<img width="288" height="85" alt="image" src="https://github.com/user-attachments/assets/341d2ff6-a6d6-49a8-b782-efe6f5e96acb" />
 
-## 8. Nettoyage du TP
-```bash
-kubectl delete service spring-boot-service --ignore-not-found
-kubectl delete -f deployment.yaml --ignore-not-found
-```
 
-## 9. Vérifications locales facultatives
-```bash
-mkdir -p local/classes
-javac -d local/classes src/main/java/com/example/demo/VersionInfo.java local/LocalCheck.java
-java -cp local/classes LocalCheck
-python -m pip install pyyaml
-python local/check_manifests.py
-```
-Le test Java utilise la logique de version réelle, sans Spring Boot. Le script Python vérifie les manifestes et simule les opérations (pas de vrai cluster). Maven, Docker, Kubernetes et Minikube n'ont pas été exécutés dans l'environnement de création du ZIP.
+
